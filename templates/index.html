@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>CARRO IOT</title>
+
+<!-- ===================================== -->
+<!-- BOOTSTRAP -->
+<!-- ===================================== -->
+
+<link
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+rel="stylesheet">
+
+<!-- ===================================== -->
+<!-- FAVICON -->
+<!-- ===================================== -->
+
+<link
+rel="icon"
+type="image/png"
+href="{{ url_for('static', filename='carrito.png') }}">
+
+<!-- ===================================== -->
+<!-- CSS -->
+<!-- ===================================== -->
+
+<link
+rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="bg-dark text-light">
+
+<div class="container py-4">
+
+<!-- ===================================== -->
+<!-- TITULO -->
+<!-- ===================================== -->
+
+<h1 class="text-center mb-4">
+
+🚗 CARRO IoT
+
+</h1>
+
+<!-- ===================================== -->
+<!-- ESTADOS -->
+<!-- ===================================== -->
+
+<div class="row g-3 mb-4">
+
+<!-- ===================================== -->
+<!-- WEBSOCKET -->
+<!-- ===================================== -->
+
+<div class="col-md-4">
+
+<div class="card bg-primary text-white shadow">
+
+<div class="card-body text-center">
+
+<h2>WebSocket</h2>
+
+<p id="estadoWS">
+
+DESCONECTADO
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- ULTIMO MOVIMIENTO -->
+<!-- ===================================== -->
+
+<div class="col-md-4">
+
+<div class="card bg-success text-white shadow">
+
+<div class="card-body text-center">
+
+<h2>Último Movimiento</h2>
+
+<p id="ultimoMovimiento">
+
+Sin datos
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- OBSTACULO -->
+<!-- ===================================== -->
+
+<div class="col-md-4">
+
+<div class="card bg-danger text-white shadow">
+
+<div class="card-body text-center">
+
+<h2>Obstáculo</h2>
+
+<p id="obstaculo">
+
+Sin obstáculos
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- BOTONES -->
+<!-- ===================================== -->
+
+<div class="row g-3">
+
+<!-- ===================================== -->
+<!-- ADELANTE -->
+<!-- ===================================== -->
+
+<div class="col-md-4 d-grid">
+
+<button
+class="btn btn-success btn-lg"
+onclick="enviarMovimiento(1)">
+
+⬆ Adelante
+
+</button>
+
+</div>
+
+<!-- ===================================== -->
+<!-- ATRAS -->
+<!-- ===================================== -->
+
+<div class="col-md-4 d-grid">
+
+<button
+class="btn btn-warning btn-lg"
+onclick="enviarMovimiento(2)">
+
+⬇ Atrás
+
+</button>
+
+</div>
+
+<!-- ===================================== -->
+<!-- DETENER -->
+<!-- ===================================== -->
+
+<div class="col-md-4 d-grid">
+
+<button
+class="btn btn-danger btn-lg"
+onclick="enviarMovimiento(3)">
+
+🛑 Detener
+
+</button>
+
+</div>
+
+<!-- ===================================== -->
+<!-- VUELTA DERECHA ADELANTE -->
+<!-- ===================================== -->
+
+<div class="col-md-4 d-grid">
+
+<button
+class="btn btn-info btn-lg"
+onclick="enviarMovimiento(4)">
+
+↗ Vuelta derecha adelante
+
+</button>
+
+</div>
+
+<!-- ===================================== -->
+<!-- VUELTA IZQUIERDA ADELANTE -->
+<!-- ===================================== -->
+
+<div class="col-md-4 d-grid">
+
+<button
+class="btn btn-info btn-lg"
+onclick="enviarMovimiento(5)">
+
+↖ Vuelta izquierda adelante
+
+</button>
+
+</div>
+
+<!-- ===================================== -->
+<!-- VUELTA DERECHA ATRAS -->
+<!-- ===================================== -->
+
+<div class="col-md-4 d-grid">
+
+<button
+class="btn btn-secondary btn-lg"
+onclick="enviarMovimiento(6)">
+
+↘ Vuelta derecha atrás
+
+</button>
+
+</div>
+
+<!-- ===================================== -->
+<!-- VUELTA IZQUIERDA ATRAS -->
+<!-- ===================================== -->
+
+<div class="col-md-4 d-grid">
+
+<button
+class="btn btn-secondary btn-lg"
+onclick="enviarMovimiento(7)">
+
+↙ Vuelta izquierda atrás
+
+</button>
+
+</div>
+
+<!-- ===================================== -->
+<!-- 90 DERECHA -->
+<!-- ===================================== -->
+
+<div class="col-md-4 d-grid">
+
+<button
+class="btn btn-dark btn-lg"
+onclick="enviarMovimiento(8)">
+
+↻ 90° derecha
+
+</button>
+
+</div>
+
+<!-- ===================================== -->
+<!-- 90 IZQUIERDA -->
+<!-- ===================================== -->
+
+<div class="col-md-4 d-grid">
+
+<button
+class="btn btn-dark btn-lg"
+onclick="enviarMovimiento(9)">
+
+↺ 90° izquierda
+
+</button>
+
+</div>
+
+<!-- ===================================== -->
+<!-- 360 DERECHA -->
+<!-- ===================================== -->
+
+<div class="col-md-6 d-grid">
+
+<button
+class="btn btn-primary btn-lg"
+onclick="enviarMovimiento(10)">
+
+🔄 360° derecha
+
+</button>
+
+</div>
+
+<!-- ===================================== -->
+<!-- 360 IZQUIERDA -->
+<!-- ===================================== -->
+
+<div class="col-md-6 d-grid">
+
+<button
+class="btn btn-primary btn-lg"
+onclick="enviarMovimiento(11)">
+
+🔄 360° izquierda
+
+</button>
+
+</div>
+<!-- ===================================== -->
+<!-- DEMO SECUENCIAS -->
+<!-- ===================================== -->
+
+<div class="demo-container">
+
+<h2>
+🎮 DEMO SECUENCIAS
+</h2>
+
+<p>
+Agrega movimientos para crear una secuencia automática
+</p>
+
+<div class="demo-buttons">
+
+<button onclick="agregarSecuencia(1)">
+➕ Adelante
+</button>
+
+<button onclick="agregarSecuencia(2)">
+➕ Atrás
+</button>
+
+<button onclick="agregarSecuencia(8)">
+➕ 90 Derecha
+</button>
+
+<button onclick="agregarSecuencia(9)">
+➕ 90 Izquierda
+</button>
+
+<button onclick="agregarSecuencia(3)">
+➕ Detener
+</button>
+
+</div>
+
+<div id="listaSecuencia">
+
+Sin movimientos
+
+</div>
+
+<div class="demo-buttons">
+
+<input
+type="number"
+id="repeticiones"
+value="1"
+min="1"
+placeholder="Repeticiones">
+
+<button onclick="ejecutarDemo()">
+
+▶ Ejecutar DEMO
+
+</button>
+
+<button onclick="limpiarDemo()">
+
+🗑 Limpiar
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- PANEL INFERIOR -->
+<!-- ===================================== -->
+
+<div class="container mt-5">
+
+    <div class="row g-4">
+
+        <!-- ===================================== -->
+        <!-- HISTORIAL -->
+        <!-- ===================================== -->
+
+        <div class="col-lg-4">
+
+            <div class="card shadow-lg border-0 h-100">
+
+                <div class="card-header bg-dark text-white text-center">
+
+                    <h3 class="mb-0">
+                        📋 Historial
+                    </h3>
+
+                </div>
+
+                <div class="card-body bg-light">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-dark table-striped table-hover">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Hora</th>
+                                    <th>Movimiento</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="tablaMovimientos">
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- MONITOREO -->
+        <!-- ===================================== -->
+
+        <div class="col-lg-4">
+
+            <div class="card shadow-lg border-0 h-100">
+
+                <div class="card-header bg-primary text-white text-center">
+
+                    <h3 class="mb-0">
+                        📡 Monitoreo
+                    </h3>
+
+                </div>
+
+                <div class="card-body bg-light d-flex flex-column justify-content-center">
+
+                    <p class="text-dark text-center">
+
+                        Visualiza sensores y eventos en tiempo real.
+
+                    </p>
+
+                    <a href="/monitoreo">
+
+                        <button class="btn btn-primary w-100 btn-lg">
+
+                            Abrir Monitoreo
+
+                        </button>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- CONFIGURACION -->
+        <!-- ===================================== -->
+
+        <div class="col-lg-4">
+
+            <div class="card shadow-lg border-0 h-100">
+
+                <div class="card-header bg-success text-white text-center">
+
+                    <h3 class="mb-0">
+                        ⚙ Configuración
+                    </h3>
+
+                </div>
+
+                <div class="card-body bg-light">
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-bold text-dark">
+
+                            Parámetro
+
+                        </label>
+
+                        <select
+                            id="claveParametro"
+                            class="form-select">
+
+                            <option value="VELOCIDAD">
+                                VELOCIDAD
+                            </option>
+
+                            <option value="FACTOR_VUELTA">
+                                FACTOR_VUELTA
+                            </option>
+
+                            <option value="FACTOR_TIEMPO">
+                                FACTOR_TIEMPO
+                            </option>
+
+                            <option value="FACTOR_GIRO_90">
+                                FACTOR_GIRO_90
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-bold text-dark">
+
+                            Valor
+
+                        </label>
+
+                        <input
+                            type="number"
+                            id="valorParametro"
+                            class="form-control"
+                            placeholder="Ingrese valor">
+
+                    </div>
+
+                    <button
+                        onclick="guardarParametro()"
+                        class="btn btn-success w-100 btn-lg">
+
+                        💾 Guardar Parámetro
+
+                    </button>
+
+                    <p
+                        id="mensajeParametro"
+                        class="text-center mt-3 text-dark fw-bold">
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- FOOTER -->
+<!-- ===================================== -->
+
+<footer class="text-center mt-5 mb-3">
+
+<hr>
+
+<p class="text-secondary">
+
+Programado por
+<b>Arely Tellez Salas</b>
+
+</p>
+
+</footer>
+
+</div>
+
+<script
+src="{{ url_for('static', filename='app.js') }}">
+</script>
+
+</body>
+
+</html>

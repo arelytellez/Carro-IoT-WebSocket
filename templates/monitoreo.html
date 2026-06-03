@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>MONITOREO IoT</title>
+
+<link
+rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+<link
+rel="icon"
+type="image/png"
+href="{{ url_for('static', filename='favicon.png') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>
+📡 MONITOREO IoT
+</h1>
+
+<!-- ====================================== -->
+<!-- ESTATUS -->
+<!-- ====================================== -->
+
+<div class="estado">
+
+<div class="card">
+
+<h2>WebSocket</h2>
+
+<p id="estadoWS">
+DESCONECTADO
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>Último Movimiento</h2>
+
+<p id="ultimoMovimiento">
+Sin datos
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>Obstáculo</h2>
+
+<p id="obstaculo">
+Sin obstáculos
+</p>
+
+</div>
+
+</div>
+
+<!-- ====================================== -->
+<!-- HISTORIAL -->
+<!-- ====================================== -->
+
+<h2 class="titulo">
+
+Últimos 5 Registros
+
+</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Hora</th>
+<th>Movimiento</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tablaMovimientos">
+
+</tbody>
+
+</table>
+
+<!-- ====================================== -->
+<!-- BOTON -->
+<!-- ====================================== -->
+
+<a href="/">
+
+<button class="btn-config">
+
+⬅ Volver al Control
+
+</button>
+
+</a>
+
+<!-- ====================================== -->
+<!-- FOOTER -->
+<!-- ====================================== -->
+
+<footer class="footer">
+
+Programado por Arely Téllez Salas
+
+</footer>
+
+</div>
+
+<script
+src="{{ url_for('static', filename='monitoreo.js') }}">
+</script>
+
+</body>
+</html>
